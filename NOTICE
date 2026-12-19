@@ -1,0 +1,45 @@
+MuseDive for Android
+Copyright 2026 notef
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software translated from the Muse Gadget SDK
+(https://github.com/facebookincubator/muse-gadget-sdk, commit 6a1630e),
+Copyright (c) Meta Platforms, Inc. and affiliates,
+licensed under the Apache License, Version 2.0.
+The translation follows MuseDive for iPhone's Swift port of the same SDK.
+
+MuseSori 0.1.0 (first release, 2026-12-19).
+Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
+Original release: https://github.com/notef-neighbor/musedive-android/releases/tag/v0.1.0
+Upstream commit: 125d04898d6d38ae4569b286c1426cd2b962893f
+This is a free, unofficial community edition. Neither Meta nor the upstream authors
+publish or endorse this build. The Mac relay, launcher, permission description
+and setup guide were modified for the common menu and companion registration.
+This revision identifies those modifications, adds native speech library
+attributions in THIRD_PARTY_NOTICES.md and clarifies setup with a personal
+Muse account. Each user supplies their own credentials.
+
+This edition adds Korean localization, a separate application ID, launcher
+matching, real-time voice with interruption and pitch-preserving playback,
+dedicated side chat, a configurable avatar and pointer, optional local name
+detection, and optional muting of the Muse conversation channel. Includes
+Linux, macOS and Windows setup tools for Bluetooth and USB.
+
+Portions adapted from linux/src/musegadget/voice_call.py, voice_gate.py,
+link_client.py and muse_turn.py in the Muse Gadget SDK
+(commit 1ac9c405169f719d8cea52755c2105275df2a38e).
+Copyright (c) Meta Platforms, Inc. and affiliates. Apache License 2.0.
+Uses sherpa-onnx v2.0.4 and kairess/ko-kws-zipformer-tiny (Apache License 2.0)
+with ONNX Runtime 1.28.2 (MIT). See the licenses directory in the APK.
+
+MuseSori uses its own Android application ID, signing identity and PC setup
+endpoints. This release handles stale voice credentials,
+distinguishes call setup failures and waits for speech before phone actions.
+It prevents lock-screen content from being returned after a lock request.
+The Details screen shows offline credits and licenses. Network queues and
+metadata are bounded, and user-facing connection errors use fixed labels.
+The Assist entry requires a system caller. Pairing screens and visible
+conversation text use Android screen-capture protection.
+Discovery and socket setup share one retry for transient failures before
+voice admission. The app respects refusal and server backoff indications.
