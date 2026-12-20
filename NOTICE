@@ -52,3 +52,11 @@ and encrypted storage for the device credentials. It requires no computer
 for account registration, voice or phone control. The optional companion
 tools support automatic silencing of Muse conversation alerts only.
 This Android package includes ARM64 and ARMv7 libraries.
+
+MuseSori 0.2.0 (2026-12-20).
+Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
+This free, unofficial update clarifies accessibility setup before email-based device registration,
+retains the original connection status during recovery, and documents stage-specific errors.
+It adds optional on-device speaker matching for name wake-up and calls, encrypted local
+voice templates, and temporary drawings and labels over apps and video. See THIRD_PARTY_NOTICES.md
+for the source and modifications to WeSpeaker CN-Celeb ResNet34 and the Muse Gadget SDK.
