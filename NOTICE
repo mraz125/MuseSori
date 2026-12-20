@@ -43,3 +43,12 @@ The Assist entry requires a system caller. Pairing screens and visible
 conversation text use Android screen-capture protection.
 Discovery and socket setup share one retry for transient failures before
 voice admission. The app respects refusal and server backoff indications.
+
+MuseSori 0.1.1 (2026-12-20).
+Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
+This free, unofficial community update uses email-based device registration
+on the phone. It includes visible registration stages, protected code entry
+and encrypted storage for the device credentials. It requires no computer
+for account registration, voice or phone control. The optional companion
+tools support automatic silencing of Muse conversation alerts only.
+This Android package includes ARM64 and ARMv7 libraries.
