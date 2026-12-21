@@ -1,10 +1,22 @@
 # MuseSori 0.2.0
 
-**[Android APK 내려받기 · 33.68 MB](https://github.com/mraz125/MuseSori/releases/download/v0.2.0/MuseSori-0.2.0.apk)** · Android 8 이상 · ARM64 / ARMv7
+**[Android APK 내려받기 · 33.70 MB](https://github.com/mraz125/MuseSori/releases/download/v0.2.0/MuseSori-0.2.0.apk)** · Android 8 이상 · ARM64 / ARMv7
 
 **APK 하나로 시작하세요.** 휴대전화에서 이메일로 기기를 등록하고 PC 없이 내 Muse와 대화하거나 “계산기 열어 줘”처럼 폰 조작을 요청할 수 있습니다. PC는 공식 Muse 대화 알림의 자동 무음을 선택할 때만 필요합니다.
 
 **notef**의 [MuseDive for Android v0.1.0](https://github.com/notef-neighbor/musedive-android/releases/tag/v0.1.0)을 바탕으로 **mraz125**가 수정한 무료 비공식 커뮤니티판입니다. 기본 언어는 한국어입니다. Meta와 원작자는 이 버전을 배포하거나 보증하지 않습니다.
+
+## 0.2.0 수정판 · 빌드 4
+
+이미 0.2.0을 사용 중이어도 APK를 다시 내려받아 **기존 앱 위에 설치**하세요. 앱을 삭제할 필요가 없습니다. 설치 후 **상세 설정 맨 아래**에서 `0.2.0 (4)`를 확인하세요. 앱 ID와 서명은 그대로이며 처음 배포한 파일과 SHA-256 값은 다릅니다.
+
+- **통화 끊김** · 내 목소리 판정이 늦어져도 답변 전에 한 말을 새 끼어들기로 처리하지 않도록 고쳤습니다. 통화 시작 전에 네트워크가 잠깐 끊기면 한 번 더 연결을 시도합니다. 통화 중에는 전송이 밀려도 답변을 계속 재생하며, 밀린 음성을 2초 안에 보내지 못하면 통화를 종료합니다.
+- **작업 실패 확인** · 뒤이어 들어온 명령이 먼저 요청한 그림의 위치 정보를 지우던 문제를 고쳤습니다. **상세 설정 → 최근 명령**에서 실패한 작업과 원인을 확인하세요. 대상을 못 찾은 경우와 화면 변화를 확인하지 못한 경우가 구분됩니다. 결과를 확인하지 못했다면 같은 명령을 다시 내리기 전에 화면을 먼저 확인하세요.
+- **통화 오류** · 다시 통화하기 전에 **상세 설정 → 연결 상태**를 확인하세요. `V-SOCKET-HTTP502`는 통화용 연결을 여는 중에 받은 서버 응답이고 `V-STREAM-LINK`는 통화를 시작한 뒤 음성 전송 연결이 끊겼다는 뜻입니다. `V-STREAM-BACKLOG`는 음성 전송이 2초 이상 밀린 경우이고 `V-OVERFLOW`는 음성 처리가 밀렸을 때 표시됩니다. 문의할 때는 코드만 알려 주세요.
+
+GitHub가 자동으로 만든 **Source code** 압축 파일에는 처음 공개한 0.2.0의 안내와 고지만 들어 있습니다. 수정판 검증에는 릴리스에 첨부된 **SHA256SUMS.txt**를 사용하세요.
+
+이 수정판은 PC에서 합성 음성과 Android 가상 기기로 검증했습니다. Galaxy S23 Ultra 실기기에서 같은 증상이 해소됐는지는 아직 확인하지 못했습니다.
 
 ## 0.1.1에서 0.2.0으로 달라진 점
 
@@ -18,6 +30,18 @@
 <summary>English</summary>
 
 ### MuseSori for Android
+
+### Maintenance update · 0.2.0 build 4
+
+If you already have 0.2.0, download the APK again and **install it over the existing app**. Check for `0.2.0 (4)` at the bottom of **Details**. The package ID and signing certificate are unchanged. File checksums differ from the first build.
+
+- **Call stability** · Speech captured before an answer no longer pauses it when speaker verification finishes late. A temporary network failure before the call starts can trigger one retry. Incoming speech keeps playing during a temporary upload backlog. If the backlog does not clear within two seconds, the call ends.
+- **Command failures** · A later command no longer discards the position of an earlier queued mark. **Details → Last commands** distinguishes a missing target from an unconfirmed screen change. Check the screen before repeating an action whose effect could not be verified.
+- **Call errors** · Before starting another call, check **Details → Connection**. `V-SOCKET-HTTP502` is a server response while opening the voice connection, `V-STREAM-LINK` indicates a connection loss after call admission, `V-STREAM-BACKLOG` means the upload backlog lasted two seconds, and `V-OVERFLOW` means audio processing fell behind. Share only the code when asking for help.
+
+The automatic **Source code** archives contain only the original 0.2.0 documentation and notices. Verify this build against the **SHA256SUMS.txt** release asset.
+
+Tests used synthetic voice and an Android emulator on a PC. The reported symptoms have yet to be verified on physical Galaxy S23 Ultra hardware.
 
 ### Changes from 0.1.1 to 0.2.0
 
@@ -98,7 +122,7 @@ This repository distributes releases and documentation. The modified app's build
 ## 내려받기
 
 - **휴대전화 설치 및 업데이트**에는 맨 위의 APK만 받으세요. 한국어 호출 모델과 목소리 구분 모델이 포함됩니다. ARM64와 ARMv7을 지원하며 x86과 x86_64는 지원하지 않습니다.
-- **자동 무음 설정**을 원하는 분만 [선택 도구 ZIP · 35.00 MB](https://github.com/mraz125/MuseSori/releases/download/v0.2.0/MuseSori-0.2.0.zip)을 받으세요. 같은 APK와 그림을 곁들인 한국어 안내 **시작하기.html**이 들어 있습니다.
+- **자동 무음 설정**을 원하는 분만 [선택 도구 ZIP · 35.02 MB](https://github.com/mraz125/MuseSori/releases/download/v0.2.0/MuseSori-0.2.0.zip)을 받으세요. 같은 APK와 그림을 곁들인 한국어 안내 **시작하기.html**이 들어 있습니다.
 - [SHA256SUMS.txt](https://github.com/mraz125/MuseSori/releases/download/v0.2.0/SHA256SUMS.txt)에서 내려받은 파일을 확인하세요. [릴리스](https://github.com/mraz125/MuseSori/releases/tag/v0.2.0)의 자동 생성 **Source code** 압축 파일에는 문서와 고지만 들어 있습니다.
 
 ## 휴대전화에서 처음 시작하기
@@ -188,8 +212,8 @@ Linux에서는 `sha256sum 파일명`, Mac에서는 `shasum -a 256 파일명`, Wi
 
 | 대상 | SHA-256 |
 |---|---|
-| 전체 ZIP | `b21a4478471fddd2cfde82bc9d0f85a3e45d798ea73ea4fbc95b9d77f05ba1b8` |
-| APK | `c01718d84cce20f9e5e5f905a9c5bbb8ab121d0e82f846a9b90cb334b8ec2b2f` |
+| 전체 ZIP | `a4fc960b48a2b6fe7affdb70cbc8beda5fe4f9062e4e66ddc67a9f0185859e57` |
+| APK | `f09e0ed0b9c8629cebcffbd4a2d51eeb728209510c5af421065c778abc8899d9` |
 | Android 서명 인증서 | `e2ba25611bec8108e10a85a384b5d7136425416c68d55c450a1d583841e790ff` |
 
 ## 원본과 변경 사항

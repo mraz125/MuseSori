@@ -60,3 +60,11 @@ retains the original connection status during recovery, and documents stage-spec
 It adds optional on-device speaker matching for name wake-up and calls, encrypted local
 voice templates, and temporary drawings and labels over apps and video. See THIRD_PARTY_NOTICES.md
 for the source and modifications to WeSpeaker CN-Celeb ResNet34 and the Muse Gadget SDK.
+
+MuseSori 0.2.0 build 4 (2026-12-21).
+Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
+This free, unofficial maintenance build keeps the existing Android package ID.
+It distinguishes late speaker verification from a new interruption, bounds
+audio queues during temporary network and processing delays, and corrects
+screen-mark ordering. The details screen shows local call and action errors.
+No source license or third-party attribution has been removed.
