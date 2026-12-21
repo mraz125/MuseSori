@@ -43,28 +43,3 @@ The Assist entry requires a system caller. Pairing screens and visible
 conversation text use Android screen-capture protection.
 Discovery and socket setup share one retry for transient failures before
 voice admission. The app respects refusal and server backoff indications.
-
-MuseSori 0.1.1 (2026-12-20).
-Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
-This free, unofficial community update uses email-based device registration
-on the phone. It includes visible registration stages, protected code entry
-and encrypted storage for the device credentials. It requires no computer
-for account registration, voice or phone control. The optional companion
-tools support automatic silencing of Muse conversation alerts only.
-This Android package includes ARM64 and ARMv7 libraries.
-
-MuseSori 0.2.0 (2026-12-20).
-Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
-This free, unofficial update clarifies accessibility setup before email-based device registration,
-retains the original connection status during recovery, and documents stage-specific errors.
-It adds optional on-device speaker matching for name wake-up and calls, encrypted local
-voice templates, and temporary drawings and labels over apps and video. See THIRD_PARTY_NOTICES.md
-for the source and modifications to WeSpeaker CN-Celeb ResNet34 and the Muse Gadget SDK.
-
-MuseSori 0.2.0 build 4 (2026-12-21).
-Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
-This free, unofficial maintenance build keeps the existing Android package ID.
-It distinguishes late speaker verification from a new interruption, bounds
-audio queues during temporary network and processing delays, and corrects
-screen-mark ordering. The details screen shows local call and action errors.
-No source license or third-party attribution has been removed.

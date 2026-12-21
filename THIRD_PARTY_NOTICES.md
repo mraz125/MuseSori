@@ -300,25 +300,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-
-## On-device speaker matching in MuseSori 0.2.0
-
-**내 목소리 · My voice · 自分の声**
-
-[WeSpeaker](https://github.com/wenet-e2e/wespeaker) authors and contributors.
-[CN-Celeb ResNet34 model](https://huggingface.co/Wespeaker/wespeaker-cnceleb-resnet34/tree/c2c6282460dd5958d8eec16785f035d92e4a2d77).
-Released under the [Apache License, Version 2.0](LICENSE).
-
-Modified by mraz125 for MuseSori. The private build script `tools/prepare-owner.py`
-adds the sherpa-onnx feature configuration and packs 37 weight tensors as per-channel
-int8 values for floating-point inference. The conversion uses no enrollment data.
-
-- Original model SHA-256 `78817ca21a9707ad886d50745162231027a09c997fbf2ecf741c5d8ff4db1bf8`
-- Bundled model SHA-256 `4afac14f5e6bb1c00ea9e1d3f2b8f122b9f125f989e9cdd141fb311fe0b48325`
-
-## Android connection recovery in MuseSori 0.2.0
-
-Muse Gadget SDK for Linux, Copyright (c) Meta Platforms, Inc. and affiliates.
-[Apache License, Version 2.0](LICENSE).
-mraz125 adapted recovery for unreachable Muse instances to Android from
-[SDK commit 1ac9c40](https://github.com/meta/muse-gadget-sdk/tree/1ac9c405169f719d8cea52755c2105275df2a38e).
