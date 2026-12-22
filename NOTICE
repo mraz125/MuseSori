@@ -43,3 +43,48 @@ The Assist entry requires a system caller. Pairing screens and visible
 conversation text use Android screen-capture protection.
 Discovery and socket setup share one retry for transient failures before
 voice admission. The app respects refusal and server backoff indications.
+
+MuseSori 0.1.1 (2026-12-20).
+Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
+This free, unofficial community update uses email-based device registration
+on the phone. It includes visible registration stages, protected code entry
+and encrypted storage for the device credentials. It requires no computer
+for account registration, voice or phone control. The optional companion
+tools support automatic silencing of Muse conversation alerts only.
+This Android package includes ARM64 and ARMv7 libraries.
+
+MuseSori 0.2.0 (2026-12-20).
+Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
+This free, unofficial update clarifies accessibility setup before email-based device registration,
+retains the original connection status during recovery, and documents stage-specific errors.
+That earlier build added on-device speaker matching and encrypted voice templates.
+Temporary drawings and labels over apps and video remain. See THIRD_PARTY_NOTICES.md
+for Muse Gadget SDK attribution and other components included in the current APK.
+
+MuseSori 0.2.0 maintenance update (2026-12-21).
+Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
+This free, unofficial maintenance build keeps the existing Android package ID.
+It distinguishes late speaker verification from a new interruption, bounds
+audio queues during temporary network and processing delays, and corrects
+screen-mark ordering. The details screen shows local call and action errors.
+No source license or third-party attribution has been removed.
+
+MuseSori 0.2.0 (2026-12-21).
+Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
+This free, unofficial update guides Galaxy accessibility setup before email-based device registration, preserves a renamed
+dedicated chat and requests the title MuseSori 전용 when one must be created. It adds
+an explanation after a first voice session fails during preparation, independent
+idle and active avatar sizes, and local handling for speech in noisy environments.
+It also paces outgoing voice packets, distinguishes delayed speaker verification
+from a new interruption, and reports call stages and command failures locally.
+It checks playback echo during calls, improves name detection for quiet onsets,
+and ties observed screen targets and image coordinates to a recent display
+before sending a gesture or drawing a mark.
+The original licenses and notices remain included in the Android package.
+
+MuseSori 0.2.0 audio update (2026-12-22).
+Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
+This free, unofficial update removes speaker enrollment, matching and the
+WeSpeaker CN-Celeb ResNet34 model. The name trigger and the call microphone
+use local noise filtering without storing a voiceprint. Users with a previous
+voice registration can remove its encrypted data and key on their device.

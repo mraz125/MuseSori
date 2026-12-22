@@ -300,3 +300,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Android connection recovery in MuseSori 0.2.0
+
+Muse Gadget SDK for Linux, Copyright (c) Meta Platforms, Inc. and affiliates.
+[Apache License, Version 2.0](LICENSE).
+mraz125 adapted recovery for unreachable Muse instances to Android from
+[SDK commit 1ac9c40](https://github.com/meta/muse-gadget-sdk/tree/1ac9c405169f719d8cea52755c2105275df2a38e).
