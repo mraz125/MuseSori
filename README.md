@@ -13,7 +13,7 @@
 **사용 후기를 남기려면** [Issues](https://github.com/mraz125/MuseSori/issues)에 휴대전화 모델, Android 버전, 시도한 동작, 기대한 결과와 실제 결과를 적어 주세요. 연결 문제는 오류 코드만 적고, 계정 정보·인증번호·토큰·녹음·개인 화면은 첨부하지 마세요.
 
 - 갤럭시에서 접근성 항목이 회색일 때 경고 확인부터 **제한된 설정 허용**, 접근성 사용까지 앱 안에서 순서대로 안내합니다.
-- 전용 방이 없는 경우에만 첫 메시지로 **MuseSori 전용**이라는 제목을 요청합니다. 기존 방과 사용자가 바꾼 이름은 유지합니다. Muse가 실제 제목을 적용했는지는 공식 Muse 앱에서 확인하세요.
+- 전용 방이 없는 경우에만 첫 메시지로 **MuseSori 전용**이라는 제목을 요청합니다. 이 앱에 저장된 방은 사용자가 바꾼 이름 그대로 이어서 씁니다. 앱 데이터를 지우면 이전 방을 찾지 못할 수 있습니다. Muse가 실제 제목을 적용했는지는 공식 Muse 앱에서 확인하세요.
 - 처음 음성 통화를 준비하다 연결이 중단되면 MuseSori에 등록한 계정으로 공식 Muse 앱에서 통화가 되는지 확인하도록 안내합니다. 연결 단계에서 자동으로 시험 통화를 걸지는 않습니다.
 - **상세 설정 → 호출과 화면 표시**에서 대기 중과 활동 중 아바타 크기를 각각 75~150% 범위에서 슬라이더로 1% 단위로 조절하고, 드래그하는 동안 미리보기에서 선택한 크기를 바로 확인할 수 있습니다. 새 설치에서는 각각 75%로 시작하고 기존에 저장한 크기는 유지됩니다. **상단 아이콘만** 표시해도 두 크기 설정은 보관됩니다.
 - 이름 호출과 통화에 자동 소음 필터를 적용했습니다. 기존에 목소리를 등록한 경우 **등록값 삭제 후 전환**을 눌러야 음성 기능을 다시 쓸 수 있습니다. 큰 소음이나 겹친 말이 있으면 호출을 놓치거나 주변 말소리가 입력될 수 있습니다.
@@ -45,7 +45,7 @@ We adjusted how the microphone captures the first syllable of quiet speech. Ask 
 
 - During a call, the explicit Korean request **“설정 열어 줘”** asks Android to open Settings home on this phone. If MuseSori detects an unclear app name such as “결정 열어 줘”, it stops and asks which app to open. Say **“휴대폰 설정 앱을 열어 주세요”** to request Android Settings. A request for the calendar (“일정”) stays separate. It does not navigate to a submenu or change any setting. A locked screen, paused access or a blocked Settings app prevents launch. Background speech can trigger the action because the app does not authenticate speakers. Call audio goes to Muse. The Settings result contains no screen content. **Input delivered** means Settings is in front but its home screen is unconfirmed. If the outcome is unknown, check the screen before trying again.
 - The app guides Galaxy users through the accessibility warning, restricted-setting permission and service switch in order.
-- When the dedicated side chat is absent, one setup message asks Muse to title a new room **MuseSori 전용**. An existing room keeps its ID and any title chosen by the user. Check the actual title in the official Muse app.
+- When the dedicated side chat is absent, one setup message asks Muse to title a new room **MuseSori 전용**. If the app has the room ID, it reuses that room and keeps any title you chose. Clearing app data can prevent it from finding the room. Check the actual title in the official Muse app.
 - If the first voice call is interrupted while preparing, the app suggests checking voice calling in the official Muse app for the account registered with MuseSori. Pairing itself does not make a test call.
 - Adjust idle and active avatar sizes independently with sliders from 75 to 150 percent in one-percent steps, with the selected size shown in each preview while dragging under **Details → Voice and display**. Both start at 75 percent on a new install. Saved sizes remain unchanged. Settings persist in status-icon-only mode.
 - Wake by name and calls use automatic noise filtering. If you previously enrolled your voice, choose **Delete old voice registration and switch** to resume voice features. Loud noise and overlapping voices can still lead to missed words or unintended input.
@@ -122,6 +122,8 @@ A separate automatic wake status describes the recovery attempt. For HTTP 401, 4
 Read the [Muse Gadget SDK token terms](https://gadgets.muse.ai/sdk-terms) before pairing. This download contains no account, SDK token or pairing credentials. The Apache license for the SDK code grants no token rights. Use your own token only for personal, noncommercial use with your own account.
 
 A single token may be linked to at most 50 devices in total. That limit does not allow public distribution of devices with an embedded token. Do not embed a token in devices offered publicly, listed in a marketplace or app store, sold for consideration, or supplied as a promotion, incentive or reward. Other distribution of a token requires Meta’s prior written permission. Share only the original, credential-free release files and explain the data handling below before anyone pairs.
+
+After you use the wake name or tap the talk button, the phone holds your first words briefly in memory while connecting. It sends them to Muse only after verifying the dedicated chat and discards them if the connection fails or you cancel. Using the Android screenshot shortcut also saves the image in the photos app.
 
 Accessibility lets the app read and operate the screen. Call audio and screen information, including screenshots and text you enter, may be sent to Meta. A screenshot may remain with your Muse until replaced. Block sensitive apps and pause access when private information is visible. Never share your token, pairing data or logs.
 
@@ -216,6 +218,7 @@ This repository distributes releases and documentation. The modified app's build
 - 토큰 하나에 연결할 수 있는 기기는 총 50대까지입니다. 이 수는 앱 다운로드 수와 무관합니다. 무료라도 공개 모집·배포하거나 마켓이나 앱 스토어에 올리는 기기에 토큰을 미리 넣으면 안 됩니다. 판매·유상 제공 또는 홍보·보상용 기기도 마찬가지입니다. 약관에서 허용한 범위 밖의 토큰 배포에는 Meta의 사전 서면 허가가 필요합니다.
 - **비공식 인증** 과정에서 이메일과 인증번호는 Meta로, SDK 토큰과 일시적인 계정 권한은 Muse로 직접 보냅니다. 비밀번호를 입력하지 마세요. 확인된 기기 키와 SDK 토큰은 이 폰에 암호화해 저장합니다. **이 폰의 등록 키 삭제**는 내 폰에 있는 데이터를 지웁니다. 연결된 기기와 토큰 발급 내역은 Muse에서 따로 확인하고 필요하면 해제하세요.
 - 토큰은 폰에서만 입력하세요. 다른 사람에게는 인증 정보가 없는 배포 파일만 전달하고 페어링 전 아래 내용을 알려 주세요. 토큰이나 페어링 파일, 로그, 대화 내용은 전달하거나 공개하지 마세요.
+- 호출하거나 대화 버튼을 누른 뒤 첫마디는 연결 중에만 잠시 폰 메모리에 보관합니다. 전용 대화방을 확인한 뒤 Muse로 보내고, 연결에 실패하거나 취소하면 버립니다. Android의 화면 캡처 키를 사용하면 이미지가 사진 앱에도 저장됩니다.
 - 접근성으로 화면의 글자와 위치를 읽고 앱을 열거나 누르기·입력·쓸어 넘기기 등을 실행할 수 있습니다. 요청에 필요한 화면 정보, 입력 내용, 캡처 이미지와 통화 음성은 Meta 서버의 내 Muse로 전송될 수 있습니다. 화면에 보이는 민감한 정보가 이미지에 포함될 수 있고 최근 캡처는 다음 이미지로 교체될 때까지 Muse에 남을 수 있습니다.
 - 새 방을 만들 때 **MuseSori 전용**이라는 제목과 단순 명령을 되풀이하지 않고 바로 실행하며 필요한 확인이나 오류는 짧게 알리도록 첫 안내 한 건으로 요청합니다. 이름을 바꿔도 같은 방을 씁니다. 삭제가 확인되면 다음 연결 또는 통화 시작 때 새 방을 만듭니다. 앱 데이터가 지워지면 기존 방을 찾지 못할 수 있습니다. 방을 확인할 수 없으면 음성 대화를 중단합니다. **이름으로 부르기**는 새 설치에서 앱을 열어 정보 사용에 동의하고 마이크 권한을 허용하면 켜집니다. 연결 중이고 일시 중지가 아닐 때 대화 사이에도 잠금 전까지 폰 안에서 이름을 듣습니다. 직접 끌 수 있고 기존에 저장한 선택은 유지됩니다. 호출어 판별은 폰에서 이루어집니다. 비슷한 소리에 반응할 수 있습니다.
 - 제어를 멈추려면 알림에서 일시 중지하거나 Android 접근성에서 MuseSori를 끄세요.
@@ -226,7 +229,7 @@ Linux에서는 `sha256sum 파일명`, Mac에서는 `shasum -a 256 파일명`, Wi
 
 | 대상 | SHA-256 |
 |---|---|
-| 전체 ZIP | `3e2892f51d2b64940babc609df1819e3f550eeeea68b6242b95ec81e69c8fe30` |
+| 전체 ZIP | `92daf5ce473b3980dcedbbf4e37996342da4f8706594aa76181a692e2ee56477` |
 | APK | `a518b42f26175e931e6841578c1fdf6b9b635721052e9ef3cdcb41132aea6217` |
 | Android 서명 인증서 | `e2ba25611bec8108e10a85a384b5d7136425416c68d55c450a1d583841e790ff` |
 
