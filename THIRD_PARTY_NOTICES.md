@@ -301,6 +301,14 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Nanum Pen Script (SIL Open Font License 1.1)
+
+Captions drawn on the screen use the unmodified font Nanum Pen Script.
+Copyright (c) 2010, NHN Corporation (http://www.nhncorp.com), with Reserved Font Name Nanum, Naver Nanum, NanumGothic,
+Naver NanumGothic, NanumMyeongjo, Naver NanumMyeongjo, NanumBrush, Naver NanumBrush, NanumPen, Naver NanumPen.
+Source: https://github.com/google/fonts/tree/main/ofl/nanumpenscript. The full license ships with the font in
+`app/src/main/assets/fonts/NanumPenScript-OFL.txt`.
+
 ## Android connection recovery in MuseSori 0.2.0
 
 Muse Gadget SDK for Linux, Copyright (c) Meta Platforms, Inc. and affiliates.
