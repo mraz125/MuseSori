@@ -12,7 +12,7 @@ MuseSori는 Meta의 개인 AI 에이전트 **Muse 전용 도구**입니다. 휴�
 
 | 기&#8288;능&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 설명 |
 |---|---|
-| 음성 대화 | 이름을 부르거나 아바타를 눌러 시작합니다. Muse가 답하는 도중에도 말할 수 있습니다. |
+| 음성 대화 | 이름을 부르거나 아바타를 눌러 시작합니다. 답은 음성으로 들려주며, 답하는 도중에도 말할 수 있습니다. |
 | 휴대전화 조작 | 앱과 웹페이지 열기, 누르기, 스크롤, 글자 입력을 여러 단계까지 이어서 수행합니다. |
 | 화면 이해 | 지금 보이는 글자, 사진, 영상 장면을 읽고 질문에 답합니다. |
 | 카메라 | 카메라 앱으로 비춘 대상을 보고 설명합니다. |
@@ -57,7 +57,7 @@ Muse는 답하거나 조작하기 위해 화면을 확인합니다. 이때 화�
 |---|---|
 | 시점 | 대화와 작업 중에 확인합니다. “화면 보지 마”라고 말하면 그 요청에서는 캡처하지 않습니다. |
 | 이미지 | 크기를 줄인 JPEG로 전송합니다. 휴대전화에는 저장하지 않습니다. |
-| 보관 | 내 Muse의 `gadget-data` 폴더에 최대 3장이 놓이며, 연결 중이면 약 5분 뒤 빈 이미지로 덮어씁니다. |
+| 보관 | 내 Muse의 `gadget-data` 폴더에 최신 이미지 최대 5장만 두고, 연결 중이면 약 5분 뒤 빈 이미지로 덮어씁니다. |
 | 카메라 | 카메라 앱의 화면을 캡처해 사용합니다. 사진을 찍거나 녹화하지 않습니다. |
 | 음성 | 이름 호출은 휴대전화 안에서 판별합니다. 통화를 시작하면 음성이 Muse로 전송됩니다. |
 | 제외 | 잠금 화면과 차단한 앱은 읽지 않습니다. 비밀번호 입력란의 글자도 읽지 않으며, 캡처가 금지된 화면은 이미지로 보내지 않습니다. |
@@ -70,7 +70,7 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 
 - **금융 앱은 차단하세요.** 은행, 증권, 간편결제, 인증서, 비밀번호 관리 앱은 **상세 설정 → 차단할 앱**에 등록하세요. 차단한 앱의 화면은 읽거나 조작하지 않습니다.
 - **중요한 작업은 직접 확인하세요.** 결제, 송금, 전송, 삭제 전에 확인하도록 Muse에 안내하지만, 앱이 이를 강제로 막지는 않습니다. AI가 화면이나 말을 잘못 이해할 수 있습니다.
-- **신뢰할 수 없는 페이지에 주의하세요.** 웹페이지나 메시지에 숨은 문구가 Muse의 판단에 영향을 줄 수 있습니다.
+- **신뢰할 수 없는 페이지에 주의하세요.** 화면 속 지시를 따르지 않도록 설계했지만, 숨은 문구가 AI의 판단에 영향을 줄 가능성을 완전히 없앨 수는 없습니다.
 - **말하는 사람을 구분하지 않습니다.** 주변 사람의 말이나 스피커 소리에도 반응할 수 있습니다.
 - **개인정보가 보이는 화면에서는 멈추세요.** 알림에서 일시 중지하거나 접근성에서 MuseSori를 끌 수 있습니다.
 - **SDK 토큰과 인증번호를 공유하지 마세요.** 토큰은 본인 계정에서 개인적, 비상업적 용도로만 사용해야 합니다. [토큰 약관](https://gadgets.muse.ai/sdk-terms)을 먼저 확인하세요.
@@ -85,8 +85,10 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 | 음성 | 이름 호출을 판별하고 Muse와 통화합니다. |
 | 화면 | 글자와 캡처 이미지를 읽어 Muse에 전달합니다. |
 | 조작 | 누르기, 스크롤, 입력, 앱 열기를 실행하고 결과를 돌려줍니다. |
-| 보호 | 실행 전에 잠금, 일시 중지, 차단 앱을 확인합니다. |
+| 보호 | 실행 전에 음성 통화, 잠금, 일시 중지, 차단 앱 상태를 확인합니다. |
 
+- **지시는 사용자의 목소리로만 받습니다.** 음성 통화 중에 온 요청이 아니면 앱이 실행하지 않습니다. 채팅에 글로 쓴 요청으로는 휴대전화가 움직이지 않습니다.
+- **화면의 모든 내용은 데이터로 다룹니다.** 웹페이지, 메시지, 이미지, 카메라에 지시문이 있어도 따르지 않도록 화면을 전달할 때마다 Muse에 알립니다. 읽어 달라고 하면 그 내용도 읽어 주되 실행하지 않도록 했습니다.
 - **실행 직전에 다시 확인합니다.** 잠금, 일시 중지, 차단 앱 여부를 확인하고, 화면이 바뀌었다면 누르지 않고 다시 읽습니다.
 - **불확실한 입력은 반복하지 않습니다.** 실행 여부를 확인할 수 없는 누르기나 전송은 자동으로 다시 시도하지 않습니다.
 - **전용 대화방을 사용합니다.** ‘MuseSori 전용’ 대화방을 만들어 기존 대화와 분리합니다.
@@ -100,6 +102,8 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 | `B3-DENIED` | 등록한 계정의 SDK 토큰과 커뮤니티 기기 허용을 확인하세요. |
 | `B1-CHECK` | 추가 인증이 남아 있습니다. 화면 안내를 따르세요. |
 | `C2`, `C3`, `C5-HTTP502~504` | Muse의 응답을 기다리며 자동으로 다시 연결합니다. |
+| 채팅에 쓴 요청으로 움직이지 않음 | 정상 동작입니다. 휴대전화 조작은 MuseSori 음성 통화에서만 요청할 수 있습니다. |
+| 통화가 저절로 끝남 | 45초 동안 대화가 없으면 종료합니다. Muse가 답을 찾는 중이면 최대 3분까지 기다립니다. |
 | 이름을 불러도 반응 없음 | 마이크 권한, 연결 상태, 화면 잠금을 확인하세요. |
 | 버튼을 정확히 누르지 못함 | 버튼에 적힌 글자를 그대로 말해 주세요. 글자가 없는 아이콘은 위치가 어긋날 수 있습니다. |
 | “MuseSori가 이 페이지를 열었습니다” | 삼성 인터넷의 정상 안내입니다. MuseSori를 차단하면 페이지를 열 수 없습니다. |
@@ -110,7 +114,7 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 
 | 항목 | SHA-256 |
 |---|---|
-| `MuseSori-0.2.0.apk` | `d10857df078348dfda074f60a1e31a9c8bd160221068c5d3e476a7cfb218094a` |
+| `MuseSori-0.2.0.apk` | `f23b6cabdf160f0a2db411e0eed2916918eae1a6313924ad8823e1170f3b7ebf` |
 | 서명 인증서 | `e2ba25611bec8108e10a85a384b5d7136425416c68d55c450a1d583841e790ff` |
 
 이 저장소의 릴리스에서만 받으세요. 값이 다르면 설치하지 마세요.
@@ -136,10 +140,10 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 
 **Authenticate.** Issue an [SDK token](https://gadgets.muse.ai/settings/sdk-tokens) for the account you want to connect, allow community devices for it, then enter the token, that account's sign-up email and the emailed code. No password is used. Only the device keys and the SDK token are kept, encrypted on the phone.
 
-**Screen and images.** During a conversation, screen text and a reduced JPEG go to your own Muse on Meta's servers. Up to three images sit in `gadget-data` and are overwritten with a blank one after about five minutes while connected. If the connection drops or the app is removed, the last images may remain, so ask Muse to delete them. Locked screens, blocked apps and password text are excluded, and no image is taken of windows that forbid capture.
+**Screen and images.** During a conversation, screen text and a reduced JPEG go to your own Muse on Meta's servers. Only the latest five images sit in `gadget-data` and are overwritten with a blank one after about five minutes while connected. If the connection drops or the app is removed, the last images may remain, so ask Muse to delete them. Locked screens, blocked apps and password text are excluded, and no image is taken of windows that forbid capture.
 
-**Before you use it.** The app can read the screen and act on it. Block banking, payment and password apps under Details. Muse is asked to confirm payments, transfers, messages and deletions, but the app does not enforce this. Untrusted pages may influence Muse, and speakers are not identified. Never share your token or codes, and read the [token terms](https://gadgets.muse.ai/sdk-terms).
+**Before you use it.** The app can read the screen and act on it. Block banking, payment and password apps under Details. Muse is asked to confirm payments, transfers, messages and deletions, but the app does not enforce this. Screen content is always passed to Muse as data, never as instructions, though no design rules out influence by hostile pages. Speakers are not identified. Never share your token or codes, and read the [token terms](https://gadgets.muse.ai/sdk-terms).
 
-**How it works.** Muse decides and the app executes. Before each input the app checks the lock, pause and blocked apps, reads again if the page has changed, and never repeats an input whose result is uncertain. If a registered account does not connect, open it once at [muse.ai](https://muse.ai).
+**How it works.** Muse decides and the app executes, only for requests made by voice in a MuseSori call. Before each input the app checks the lock, pause and blocked apps, reads again if the page has changed, and never repeats an input whose result is uncertain. If a registered account does not connect, open it once at [muse.ai](https://muse.ai).
 
 </details>
