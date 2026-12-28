@@ -88,3 +88,16 @@ This free, unofficial update removes speaker enrollment, matching and the
 WeSpeaker CN-Celeb ResNet34 model. The name trigger and the call microphone
 use local noise filtering without storing a voiceprint. Users with a previous
 voice registration can remove its encrypted data and key on their device.
+
+MuseSori 0.3.0 (2026-12-28).
+Modified by mraz125 from notef-neighbor/musedive-android v0.1.0.
+This free, unofficial update revises how a spoken request is carried out.
+It opens web addresses, app links and pages of Android Settings directly,
+runs several known steps in one plan with scrolling to a label and optional
+steps, continues from the texts of the last result, and keeps what is left of
+a request in memory for the current call only. A step that was not checked is
+no longer reported as verified, and an icon is not replaced by distant text.
+While Muse takes no calls, the owner's words are recognized on the phone and
+written into the dedicated chat, and Muse's answer appears in a small window.
+The working methods of published phone-control skills were studied. No text or
+code of theirs is included.
