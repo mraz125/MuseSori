@@ -1,8 +1,8 @@
 # MuseSori
 
-**Muse를 음성으로 부르고, 음성으로 Android 휴대전화를 조작하는 앱입니다.**
+**Muse에게 말로 부탁하고, 말로 Android 휴대전화를 조작하는 앱입니다. 음성 통화가 안 되는 계정에서도 대화로 똑같이 쓸 수 있습니다.**
 
-[**MuseSori 0.3.0 APK 내려받기**](https://github.com/mraz125/MuseSori/releases/download/v0.3.0/MuseSori-0.3.0.apk) (29.7 MB) · Android 8.0 이상 · ARM64, ARMv7
+[**MuseSori 0.3.1 APK 내려받기**](https://github.com/mraz125/MuseSori/releases/download/v0.3.1/MuseSori-0.3.1.apk) (29.7 MB) · Android 8.0 이상 · ARM64, ARMv7
 
 MuseSori는 Meta의 개인 AI 에이전트 **Muse 전용 도구**입니다. 휴대전화를 내 Muse에 기기로 등록하면, Muse가 화면을 보고 요청한 작업을 대신 수행합니다. PC나 별도 장비 없이 APK 하나로 설치와 인증을 마칩니다.
 
@@ -12,9 +12,10 @@ MuseSori는 Meta의 개인 AI 에이전트 **Muse 전용 도구**입니다. 휴�
 
 | 기&#8288;능&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 설명 |
 |---|---|
+| 대화 | **음성 통화 없이도 말로 사용합니다.** 말한 내용이 글로 바뀌어 전달되고, 답은 작은 창에 잠깐 보입니다. |
 | 음성 | 이름을 부르거나 아바타를 눌러 시작합니다. 답은 음성으로 들려주며, 답하는 도중에도 말할 수 있습니다. |
-| 대화 | 통화가 안 되는 계정에서도 똑같이 말로 사용합니다. 말한 내용이 글로 바뀌어 전달되고, 답은 작은 창에 잠깐 보입니다. |
 | 바로 실행 | “크롬 열어 줘”처럼 뜻이 분명한 한국어 지시는 Muse의 답을 기다리지 않고 휴대전화가 실행합니다. |
+| 이어서 하기 | 지금 보는 화면에서 이어 갑니다. 브라우저에서 “네이버 들어가 봐”라고 하면 보던 탭에서 네이버를 엽니다. |
 | 휴대전화 조작 | 앱과 웹페이지 열기, 누르기, 스크롤, 글자 입력을 여러 단계까지 이어서 수행합니다. |
 | 화면 이해 | 지금 보이는 글자, 사진, 영상 장면을 읽고 질문에 답합니다. |
 | 카메라 | 카메라 앱으로 비춘 대상을 보고 설명합니다. **화면 인식 완료 ✓**가 나오면 휴대전화를 내려도 됩니다. |
@@ -24,9 +25,18 @@ MuseSori는 Meta의 개인 AI 에이전트 **Muse 전용 도구**입니다. 휴�
 
 - “깃허브 트렌딩으로 가서 별 많은 순으로 보여 줘”
 - “유튜브에서 고양이 검색해 줘”
+- (브라우저를 보며) “네이버 들어가 봐” · 앱을 열려면 “네이버 **앱** 실행해”
 - “지금 보이는 기사 요약해 줘”
 - “이 버튼에 동그라미 치고 ‘중요’라고 써 줘”
 - (카메라로 비추며) “이게 뭐야?”
+
+## 0.3.1에서 달라진 점
+
+- **보던 화면에서 이어 갑니다.** 브라우저를 보고 있을 때 “네이버 들어가 봐”라고 하면 네이버 앱이 아니라 그 브라우저의 같은 탭에서 열립니다. “뒤로”라고 하면 보던 페이지로 돌아갑니다. 앱은 “네이버 앱 실행해”처럼 앱을 말할 때 엽니다.
+- **앱 이름을 한글과 영문 모두로 찾습니다.** 아이콘에 NAVER라고 적혀 있어도 “네이버 앱”으로 열립니다.
+- **차단한 앱을 더 꼼꼼히 가립니다.** 이전에는 차단한 앱이 최근 앱 화면의 미리보기나 알림창의 알림으로 Muse에 전달될 수 있었습니다. 이제 이 부분도 읽지 않고, 이미지에서는 검게 가립니다. **앱 차단을 쓰고 있다면 업데이트하세요.**
+
+이전 버전의 변경 내용은 [릴리스](https://github.com/mraz125/MuseSori/releases)에 있습니다.
 
 ## 설치
 
@@ -79,7 +89,7 @@ Muse는 답하거나 조작하기 위해 화면을 확인합니다. 이때 화�
 | 카메라 | 카메라 앱의 화면을 캡처해 사용합니다. 사진을 찍거나 녹화하지 않습니다. |
 | 음성 | 이름 호출은 휴대전화 안에서 판별합니다. 통화를 시작하면 음성이 Muse로 전송됩니다. |
 | 대화 | 소리는 휴대전화 밖으로 나가지 않습니다. 글로 바뀐 말만 전용 대화방으로 전송됩니다. 작은 창의 내용은 저장하지 않습니다. |
-| 제외 | 잠금 화면과 차단한 앱은 읽지 않습니다. 비밀번호 입력란의 글자도 읽지 않으며, 캡처가 금지된 화면은 이미지로 보내지 않습니다. |
+| 제외 | 잠금 화면과 차단한 앱은 읽지 않습니다. 차단한 앱의 최근 앱 미리보기와 알림도 가립니다. 비밀번호 입력란의 글자도 읽지 않으며, 캡처가 금지된 화면은 이미지로 보내지 않습니다. |
 
 연결이 끊기거나 앱을 삭제하면 마지막 이미지가 남을 수 있습니다. Muse에게 `gadget-data` 폴더의 `android-screen` 이미지를 지워 달라고 요청하세요. Muse와 Meta가 대화 내용을 보관하는 방식은 각 서비스의 정책을 따릅니다.
 
@@ -87,7 +97,7 @@ Muse는 답하거나 조작하기 위해 화면을 확인합니다. 이때 화�
 
 MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 사용합니다. 아래 내용을 확인한 뒤 사용하세요.
 
-- **금융 앱은 차단하세요.** 은행, 증권, 간편결제, 인증서, 비밀번호 관리 앱은 **상세 설정 → 앱 보호**에 등록하세요. 차단한 앱의 화면은 읽거나 조작하지 않습니다.
+- **금융 앱은 차단하세요.** 은행, 증권, 간편결제, 인증서, 비밀번호 관리 앱은 **상세 설정 → 앱 보호**에 등록하세요. 차단한 앱의 화면은 읽거나 조작하지 않습니다. 다만 앱을 차단하기 전이나 MuseSori가 켜지기 전에 온 알림, 소리 없이 내용만 바뀐 알림은 어느 앱의 것인지 알 수 없을 때가 있습니다. 최근 앱 미리보기와 알림을 가리는 기능은 Android 기본 화면에서 확인했으며, 삼성 등 제조사가 바꾼 화면에서는 다르게 동작할 수 있습니다. 민감한 앱과 알림은 닫거나 지운 뒤 사용하세요.
 - **중요한 작업은 직접 확인하세요.** 결제, 송금, 전송, 삭제 전에 확인하도록 Muse에 안내하지만, 앱이 이를 강제로 막지는 않습니다. AI가 화면이나 말을 잘못 이해할 수 있습니다.
 - **신뢰할 수 없는 페이지에 주의하세요.** 화면 속 지시를 따르지 않도록 설계했지만, 숨은 문구가 AI의 판단에 영향을 줄 가능성을 완전히 없앨 수는 없습니다.
 - **말하는 사람을 구분하지 않습니다.** 주변 사람의 말이나 스피커 소리에도 반응할 수 있습니다.
@@ -126,6 +136,7 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 | 채팅에 직접 쓴 요청으로 움직이지 않음 | 정상 동작입니다. 휴대전화 조작은 MuseSori에 말로 요청하세요. |
 | 대화가 저절로 끝남 | 45초 동안 대화가 없으면 종료합니다. Muse가 답을 찾는 중이면 최대 3분까지 기다립니다. |
 | 이름을 불러도 반응 없음 | 마이크 권한, 연결 상태, 화면 잠금을 확인하세요. |
+| 브라우저에서 앱 대신 웹사이트가 열림 | 정상 동작입니다. 앱을 열려면 “네이버 앱 실행해”처럼 앱이라고 말하세요. |
 | 버튼을 정확히 누르지 못함 | 버튼에 적힌 글자를 그대로 말해 주세요. 글자가 없는 아이콘은 위치가 어긋날 수 있습니다. |
 | “MuseSori가 이 페이지를 열었습니다” | 삼성 인터넷의 정상 안내입니다. MuseSori를 차단하면 페이지를 열 수 없습니다. |
 
@@ -135,7 +146,7 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 
 | 항목 | SHA-256 |
 |---|---|
-| `MuseSori-0.3.0.apk` | `6336cbcdac868727d12f79022dbe1abd1606461f5f543a0470f1cd511b9bb577` |
+| `MuseSori-0.3.1.apk` | `f7816a6a5ce55eb1d23df9caa39dd3ccedf3249470a7985c6ec2d25f8c513071` |
 | 서명 인증서 | `e2ba25611bec8108e10a85a384b5d7136425416c68d55c450a1d583841e790ff` |
 
 이 저장소의 릴리스에서만 받으세요. 값이 다르면 설치하지 마세요.
@@ -157,7 +168,9 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 
 **Talk to your Muse and operate your Android phone by voice.** MuseSori is a free, unofficial community tool made only for Muse. Neither Meta nor the original authors distribute or endorse it. Android 8.0 or later, ARM64 or ARMv7. Korean is the default language, and English can be selected during setup.
 
-**New in 0.3.0.** Choose between voice (a call, Muse answers aloud) and chat (your words are turned into text on the phone, and the answer appears in a small window). If Muse takes no calls for your account, chat works on its own. Chat needs Android 13 or later with on-device speech recognition for your language. Clear one-sentence requests in Korean run at once, and the settings are divided into eight groups.
+**No voice call needed.** If Muse takes no calls for your account, you still speak to it. In chat your words are turned into text on the phone, and the answer appears in a small window. Where calls work, you can choose voice instead and Muse answers aloud. Chat needs Android 13 or later with on-device speech recognition for your language. Clear one-sentence requests in Korean run at once.
+
+**New in 0.3.1.** Requests go on from the screen in front of you. In a browser, naming a site opens it in the same tab, and Back returns to the page before. An app opens when you ask for the app. Apps are found by their Korean or English name. A blocked app could still reach Muse through its preview among the recent apps or through its notifications. Both are now left out and painted black in the image, so please update if you block apps.
 
 **Install.** Download the APK, agree to the data notice, turn on MuseSori under Settings → Accessibility and allow the microphone. On a Galaxy with a greyed-out entry, tap it once, then choose Settings → Apps → MuseSori → ⋮ → Allow restricted settings. Install over an earlier version to keep your registration.
 
@@ -165,9 +178,9 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 
 **Voice and chat.** In a call your voice goes to Muse. In chat no sound leaves the phone, only the recognized text.
 
-**Screen and images.** During a conversation, screen text and a reduced JPEG go to your own Muse on Meta's servers. Only the latest five images sit in `gadget-data` and are overwritten with a blank one after about five minutes while connected. If the connection drops or the app is removed, the last images may remain, so ask Muse to delete them. Locked screens, blocked apps and password text are excluded, and no image is taken of windows that forbid capture.
+**Screen and images.** During a conversation, screen text and a reduced JPEG go to your own Muse on Meta's servers. Only the latest five images sit in `gadget-data` and are overwritten with a blank one after about five minutes while connected. If the connection drops or the app is removed, the last images may remain, so ask Muse to delete them. Locked screens, blocked apps with their previews and notifications, and password text are excluded, and no image is taken of windows that forbid capture.
 
-**Before you use it.** The app can read the screen and act on it. Block banking, payment and password apps under Details → App protection. Muse is asked to confirm payments, transfers, messages and deletions, but the app does not enforce this. Screen content is always passed to Muse as data, never as instructions, though no design rules out influence by hostile pages. Speakers are not identified. Never share your token or codes, and read the [token terms](https://gadgets.muse.ai/sdk-terms).
+**Before you use it.** The app can read the screen and act on it. Block banking, payment and password apps under Details → App protection. Notifications that arrived before an app was blocked or before MuseSori started, or that changed silently, cannot always be assigned to their app, so clear sensitive ones first. Hiding previews and notifications was checked on the standard Android screens and may differ on a manufacturer's own, such as Samsung's. Muse is asked to confirm payments, transfers, messages and deletions, but the app does not enforce this. Screen content is always passed to Muse as data, never as instructions, though no design rules out influence by hostile pages. Speakers are not identified. Never share your token or codes, and read the [token terms](https://gadgets.muse.ai/sdk-terms).
 
 **How it works.** Muse decides and the app executes, only for requests spoken to MuseSori. Before each input the app checks the lock, pause and blocked apps, reads again if the page has changed, and never repeats an input whose result is uncertain. If a registered account does not connect, open it once at [muse.ai](https://muse.ai).
 
