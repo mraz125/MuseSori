@@ -2,7 +2,7 @@
 
 **Muse에게 말로 부탁하고, 말로 Android 휴대전화를 조작하는 앱입니다. 음성 통화가 안 되는 계정에서도 대화로 똑같이 쓸 수 있습니다.**
 
-[**MuseSori 0.3.1 APK 내려받기**](https://github.com/mraz125/MuseSori/releases/download/v0.3.1/MuseSori-0.3.1.apk) (29.7 MB) · Android 8.0 이상 · ARM64, ARMv7
+[**MuseSori 0.3.2 APK 내려받기**](https://github.com/mraz125/MuseSori/releases/download/v0.3.2/MuseSori-0.3.2.apk) (29.8 MB) · Android 8.0 이상 · ARM64, ARMv7
 
 MuseSori는 Meta의 개인 AI 에이전트 **Muse 전용 도구**입니다. 휴대전화를 내 Muse에 기기로 등록하면, Muse가 화면을 보고 요청한 작업을 대신 수행합니다. PC나 별도 장비 없이 APK 하나로 설치와 인증을 마칩니다.
 
@@ -18,7 +18,7 @@ MuseSori는 Meta의 개인 AI 에이전트 **Muse 전용 도구**입니다. 휴�
 | 이어서 하기 | 지금 보는 화면에서 이어 갑니다. 브라우저에서 “네이버 들어가 봐”라고 하면 보던 탭에서 네이버를 엽니다. |
 | 휴대전화 조작 | 앱과 웹페이지 열기, 누르기, 스크롤, 글자 입력을 여러 단계까지 이어서 수행합니다. |
 | 화면 이해 | 지금 보이는 글자, 사진, 영상 장면을 읽고 질문에 답합니다. |
-| 카메라 | 카메라 앱으로 비춘 대상을 보고 설명합니다. **화면 인식 완료 ✓**가 나오면 휴대전화를 내려도 됩니다. |
+| 카메라 | 카메라 앱으로 비춘 대상을 보고 설명합니다. 아바타에 **체크표시(✓)**가 잠깐 나오면 휴대전화를 내려도 됩니다. |
 | 화면에 표시 | 동그라미, 화살표, 밑줄, 글씨를 손으로 그린 것처럼 화면 위에 표시합니다. |
 
 **요청 예시**
@@ -30,11 +30,13 @@ MuseSori는 Meta의 개인 AI 에이전트 **Muse 전용 도구**입니다. 휴�
 - “이 버튼에 동그라미 치고 ‘중요’라고 써 줘”
 - (카메라로 비추며) “이게 뭐야?”
 
-## 0.3.1에서 달라진 점
+## 0.3.2에서 달라진 점
 
-- **보던 화면에서 이어 갑니다.** 브라우저를 보고 있을 때 “네이버 들어가 봐”라고 하면 네이버 앱이 아니라 그 브라우저의 같은 탭에서 열립니다. “뒤로”라고 하면 보던 페이지로 돌아갑니다. 앱은 “네이버 앱 실행해”처럼 앱을 말할 때 엽니다.
-- **앱 이름을 한글과 영문 모두로 찾습니다.** 아이콘에 NAVER라고 적혀 있어도 “네이버 앱”으로 열립니다.
-- **차단한 앱을 더 꼼꼼히 가립니다.** 이전에는 차단한 앱이 최근 앱 화면의 미리보기나 알림창의 알림으로 Muse에 전달될 수 있었습니다. 이제 이 부분도 읽지 않고, 이미지에서는 검게 가립니다. **앱 차단을 쓰고 있다면 업데이트하세요.**
+- **음성 인식이 없는 기기에서도 대화를 쓸 수 있습니다.** 통화도 안 되고 기기에 음성 인식도 없으면 이전에는 음성과 대화가 모두 잠겼습니다. 이제 목소리를 녹음으로 보내고 Muse가 글로 바꿉니다.
+- **말을 글로 바꾸는 곳(STT)을 고를 수 있습니다.** 기본은 **기기 STT**이고, 기기가 못 하면 **Muse STT**로 자동으로 바뀝니다. 둘 다 되면 직접 고릅니다.
+- **처음 설정에서 기능이 정상인지 확인합니다.** 마이크 단계에서 말해 보면 목소리가 들어오는지, 기기가 뭐라고 알아들었는지 보여 줍니다. 마지막 단계에서 화면 읽기, 마이크, 기기 STT, Muse 연결, 음성 연결을 한꺼번에 확인합니다.
+- **쓸 수 없는 음성에 선택 표시가 남지 않습니다.**
+- **화면을 인식할 때 나던 소리를 없앴습니다.** 대신 아바타에 체크표시(✓)가 잠깐 나왔다 사라집니다.
 
 이전 버전의 변경 내용은 [릴리스](https://github.com/mraz125/MuseSori/releases)에 있습니다.
 
@@ -69,13 +71,27 @@ MuseSori는 Meta의 개인 AI 에이전트 **Muse 전용 도구**입니다. 휴�
 | 방&#8288;식&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 내 말 | Muse의 답 |
 |---|---|---|
 | 음성 | 통화로 전달됩니다. | 목소리로 듣습니다. |
-| 대화 | 휴대전화가 글로 바꿔 ‘MuseSori 전용’ 대화방에 보냅니다. | 아바타 옆 작은 창에 나옵니다. |
+| 대화 | 글로 바뀌어 ‘MuseSori 전용’ 대화방에 전달됩니다. | 아바타 옆 작은 창에 나옵니다. |
 
 - **음성 연결이 안 되면 ‘대화’만 고를 수 있습니다.** Muse가 계정에 따라 통화를 받지 않을 수 있습니다.
 - 대화에서도 버튼을 누르지 않고 말하면 됩니다. 말이 끝난 때를 휴대전화가 알아서 판단해 보냅니다. 휴대전화 조작도 음성과 똑같이 됩니다.
 - 통화 중에 연결이 끊겨도 대화로 이어집니다. 음성을 골랐다면 음성이 다시 연결될 때 자동으로 돌아갑니다.
 - 작은 창은 길이에 따라 5~25초 뒤 사라집니다. 누르거나 밀면 바로 닫힙니다.
-- 대화에는 **Android 13 이상**과 한국어 기기 내 음성 인식이 필요합니다.
+
+**대화에서 말을 글로 바꾸는 곳(STT)**
+
+| S&#8288;T&#8288;T&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 방식 |
+|---|---|
+| 기기 STT (기본) | 휴대전화가 글로 바꾸고 **글만** 보냅니다. **Android 13 이상**과 한국어 기기 내 음성 인식이 필요합니다. |
+| Muse STT | **목소리를 녹음으로** 보내고 Muse가 글로 바꿉니다. 기기에 음성 인식이 없으면 자동으로 선택됩니다. 녹음은 ‘MuseSori 전용’ 대화방에 남습니다. |
+
+| 상황 | 처음 선택 | 고를 수 있는 것 |
+|---|---|---|
+| 통화 가능 | 음성 | 음성, 대화(기기 STT 또는 Muse STT) |
+| 통화 불가, 기기 STT 가능 | 대화 · 기기 STT | 기기 STT, Muse STT |
+| 통화 불가, 기기 STT 불가 | 대화 · Muse STT | 자동 선택 |
+
+- Muse STT는 가상 기기와 시험용 서버에서 확인했고, 실제 Muse에서는 아직 확인 전입니다. Android 12 이하에서는 아직 확인하지 않았습니다.
 
 ## 화면과 이미지 처리
 
@@ -88,7 +104,8 @@ Muse는 답하거나 조작하기 위해 화면을 확인합니다. 이때 화�
 | 보관 | 내 Muse의 `gadget-data` 폴더에 최신 이미지 최대 5장만 두고, 연결 중이면 약 5분 뒤 빈 이미지로 덮어씁니다. |
 | 카메라 | 카메라 앱의 화면을 캡처해 사용합니다. 사진을 찍거나 녹화하지 않습니다. |
 | 음성 | 이름 호출은 휴대전화 안에서 판별합니다. 통화를 시작하면 음성이 Muse로 전송됩니다. |
-| 대화 | 소리는 휴대전화 밖으로 나가지 않습니다. 글로 바뀐 말만 전용 대화방으로 전송됩니다. 작은 창의 내용은 저장하지 않습니다. |
+| 대화 | **기기 STT**는 소리를 보내지 않고 글로 바뀐 말만 전용 대화방으로 전송합니다. **Muse STT**는 말한 녹음을 전용 대화방으로 전송하고, 녹음은 그 대화방에 남습니다. 작은 창의 내용은 저장하지 않습니다. |
+| 기능 확인 | 처음 설정에서 마이크를 확인할 때 들은 소리는 저장하거나 보내지 않습니다. |
 | 제외 | 잠금 화면과 차단한 앱은 읽지 않습니다. 차단한 앱의 최근 앱 미리보기와 알림도 가립니다. 비밀번호 입력란의 글자도 읽지 않으며, 캡처가 금지된 화면은 이미지로 보내지 않습니다. |
 
 연결이 끊기거나 앱을 삭제하면 마지막 이미지가 남을 수 있습니다. Muse에게 `gadget-data` 폴더의 `android-screen` 이미지를 지워 달라고 요청하세요. Muse와 Meta가 대화 내용을 보관하는 방식은 각 서비스의 정책을 따릅니다.
@@ -132,7 +149,8 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 | `B1-CHECK` | 추가 인증이 남아 있습니다. 화면 안내를 따르세요. |
 | `C2`, `C3`, `C5-HTTP502~504` | Muse의 응답을 기다리며 자동으로 다시 연결합니다. |
 | ‘음성’을 고를 수 없음 | Muse가 지금 이 계정의 통화를 받지 않는 상태입니다. ‘대화’로 사용하세요. **상세 설정 → 대화 방식 → 음성 연결 다시 확인**으로 다시 확인할 수 있습니다. |
-| ‘대화’를 고를 수 없음 | Android 13 이상인지, 휴대전화에 한국어 기기 내 음성 인식이 있는지 확인하세요. |
+| ‘기기 STT’를 고를 수 없음 | 휴대전화에 쓸 수 있는 기기 내 음성 인식이 없습니다. Muse STT가 자동으로 선택됩니다. 기기 STT에는 Android 13 이상이 필요합니다. |
+| ‘통화 준비 중 연결이 중단됐어요’ | 0.3.1까지 음성 인식이 없는 기기에서 나올 수 있었습니다. 0.3.2로 업데이트한 뒤 ‘대화’로 사용하세요. |
 | 채팅에 직접 쓴 요청으로 움직이지 않음 | 정상 동작입니다. 휴대전화 조작은 MuseSori에 말로 요청하세요. |
 | 대화가 저절로 끝남 | 45초 동안 대화가 없으면 종료합니다. Muse가 답을 찾는 중이면 최대 3분까지 기다립니다. |
 | 이름을 불러도 반응 없음 | 마이크 권한, 연결 상태, 화면 잠금을 확인하세요. |
@@ -146,7 +164,7 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 
 | 항목 | SHA-256 |
 |---|---|
-| `MuseSori-0.3.1.apk` | `f7816a6a5ce55eb1d23df9caa39dd3ccedf3249470a7985c6ec2d25f8c513071` |
+| `MuseSori-0.3.2.apk` | `5e6bae7ba169877bab150186503b8dad00756e94acdb52c5561e0790aa6fc4ae` |
 | 서명 인증서 | `e2ba25611bec8108e10a85a384b5d7136425416c68d55c450a1d583841e790ff` |
 
 이 저장소의 릴리스에서만 받으세요. 값이 다르면 설치하지 마세요.
@@ -168,15 +186,15 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 
 **Talk to your Muse and operate your Android phone by voice.** MuseSori is a free, unofficial community tool made only for Muse. Neither Meta nor the original authors distribute or endorse it. Android 8.0 or later, ARM64 or ARMv7. Korean is the default language, and English can be selected during setup.
 
-**No voice call needed.** If Muse takes no calls for your account, you still speak to it. In chat your words are turned into text on the phone, and the answer appears in a small window. Where calls work, you can choose voice instead and Muse answers aloud. Chat needs Android 13 or later with on-device speech recognition for your language. Clear one-sentence requests in Korean run at once.
+**No voice call needed.** If Muse takes no calls for your account, you still speak to it. In chat your words are turned into text, and the answer appears in a small window. Where calls work, you can choose voice instead and Muse answers aloud. By default the phone writes your words down, which needs Android 13 or later with on-device speech recognition for your language. Without it, or if you prefer, Muse does it from a recording. Clear one-sentence requests in Korean run at once.
 
-**New in 0.3.1.** Requests go on from the screen in front of you. In a browser, naming a site opens it in the same tab, and Back returns to the page before. An app opens when you ask for the app. Apps are found by their Korean or English name. A blocked app could still reach Muse through its preview among the recent apps or through its notifications. Both are now left out and painted black in the image, so please update if you block apps.
+**New in 0.3.2.** Chat now also works on devices without speech recognition: your voice goes to Muse as a recording and Muse writes it down (Muse STT). Device STT stays the default, and you can choose between the two. The first setup tries out the microphone, the speech recognition and the connection instead of only checking permissions. A captured screen is now shown by a brief check mark instead of a sound. Muse STT was checked on a virtual device with a test server and not yet with the real Muse.
 
 **Install.** Download the APK, agree to the data notice, turn on MuseSori under Settings → Accessibility and allow the microphone. On a Galaxy with a greyed-out entry, tap it once, then choose Settings → Apps → MuseSori → ⋮ → Allow restricted settings. Install over an earlier version to keep your registration.
 
 **Authenticate.** Issue an [SDK token](https://gadgets.muse.ai/settings/sdk-tokens) for the account you want to connect, allow community devices for it, then enter the token, that account's sign-up email and the emailed code. No password is used. Only the device keys and the SDK token are kept, encrypted on the phone.
 
-**Voice and chat.** In a call your voice goes to Muse. In chat no sound leaves the phone, only the recognized text.
+**Voice and chat.** In a call your voice goes to Muse. In chat with device STT no sound leaves the phone, only the recognized text. With Muse STT a recording of each sentence goes to the dedicated MuseSori chat and stays there. What you say while the first setup tries the microphone is neither stored nor sent.
 
 **Screen and images.** During a conversation, screen text and a reduced JPEG go to your own Muse on Meta's servers. Only the latest five images sit in `gadget-data` and are overwritten with a blank one after about five minutes while connected. If the connection drops or the app is removed, the last images may remain, so ask Muse to delete them. Locked screens, blocked apps with their previews and notifications, and password text are excluded, and no image is taken of windows that forbid capture.
 
