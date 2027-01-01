@@ -2,7 +2,7 @@
 
 **Muse에게 말로 부탁하고, 말로 Android 휴대전화를 조작하는 앱입니다. 음성 통화가 안 되는 계정에서도 대화로 똑같이 쓸 수 있습니다.**
 
-[**MuseSori 0.3.2 APK 내려받기**](https://github.com/mraz125/MuseSori/releases/download/v0.3.2/MuseSori-0.3.2.apk) (29.8 MB) · Android 8.0 이상 · ARM64, ARMv7
+[**MuseSori 0.3.2 APK 내려받기**](https://github.com/mraz125/MuseSori/releases/download/v0.3.2/MuseSori-0.3.2.apk) (29.8 MB) · Android 8.0 이상 (화면 사진과 카메라 질문은 11 이상) · ARM64, ARMv7
 
 MuseSori는 Meta의 개인 AI 에이전트 **Muse 전용 도구**입니다. 휴대전화를 내 Muse에 기기로 등록하면, Muse가 화면을 보고 요청한 작업을 대신 수행합니다. PC나 별도 장비 없이 APK 하나로 설치와 인증을 마칩니다.
 
@@ -91,7 +91,8 @@ MuseSori는 Meta의 개인 AI 에이전트 **Muse 전용 도구**입니다. 휴�
 | 통화 불가, 기기 STT 가능 | 대화 · 기기 STT | 기기 STT, Muse STT |
 | 통화 불가, 기기 STT 불가 | 대화 · Muse STT | 자동 선택 |
 
-- Muse STT는 가상 기기와 시험용 서버에서 확인했고, 실제 Muse에서는 아직 확인 전입니다. Android 12 이하에서는 아직 확인하지 않았습니다.
+- Muse STT는 실제 Muse에서도 확인했습니다.
+- **Android 8~10에서는 화면을 사진으로 볼 수 없습니다.** 대화, 앱 열기, 글자가 있는 버튼 누르기, 화면 글자 읽기는 됩니다. 카메라로 물어보기, 사진과 영상 설명, 이름이 없는 아이콘 누르기에는 Android 11 이상이 필요합니다. 글자를 쓴 뒤 엔터로 보내기는 실패할 수 있습니다. 대화와 기본 조작은 Android 8과 9의 가상 기기에서 확인했고, 10~12의 대화는 아직 확인하지 않았습니다.
 
 ## 화면과 이미지 처리
 
@@ -188,7 +189,7 @@ MuseSori는 화면을 읽고 대신 누를 수 있는 **접근성 권한**을 �
 
 **No voice call needed.** If Muse takes no calls for your account, you still speak to it. In chat your words are turned into text, and the answer appears in a small window. Where calls work, you can choose voice instead and Muse answers aloud. By default the phone writes your words down, which needs Android 13 or later with on-device speech recognition for your language. Without it, or if you prefer, Muse does it from a recording. Clear one-sentence requests in Korean run at once.
 
-**New in 0.3.2.** Chat now also works on devices without speech recognition: your voice goes to Muse as a recording and Muse writes it down (Muse STT). Device STT stays the default, and you can choose between the two. The first setup tries out the microphone, the speech recognition and the connection instead of only checking permissions. A captured screen is now shown by a brief check mark instead of a sound. Muse STT was checked on a virtual device with a test server and not yet with the real Muse.
+**New in 0.3.2.** Chat now also works on devices without speech recognition: your voice goes to Muse as a recording and Muse writes it down (Muse STT). Device STT stays the default, and you can choose between the two. The first setup tries out the microphone, the speech recognition and the connection instead of only checking permissions. A captured screen is now shown by a brief check mark instead of a sound. Muse STT was also checked with the real Muse. On Android 8 to 10 you can talk, open apps and press labelled buttons, but pictures of the screen, and with them camera questions, need Android 11 or later.
 
 **Install.** Download the APK, agree to the data notice, turn on MuseSori under Settings → Accessibility and allow the microphone. On a Galaxy with a greyed-out entry, tap it once, then choose Settings → Apps → MuseSori → ⋮ → Allow restricted settings. Install over an earlier version to keep your registration.
 
